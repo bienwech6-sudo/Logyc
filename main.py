@@ -1,11 +1,14 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from openai import OpenAI
+import os
 
-# 1. INITIALISATION
+
+
 app = FastAPI()
-client = OpenAI(api_key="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")  # Mets ta clé ici
 
+# Cette ligne va chercher la clé que tu as mise dans l'onglet Environment de Render
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 # 2. STRUCTURE DU MESSAGE
 class UserRequest(BaseModel):
